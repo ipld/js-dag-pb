@@ -65,16 +65,16 @@ function hasOnlyProperties (node, properties) {
  * @returns {PBLink}
  */
 function asLink (link) {
+  if (link == null || typeof link !== 'object' || Array.isArray(link)) {
+    throw new TypeError('Invalid DAG-PB form')
+  }
+
   if (typeof link.asCID === 'object') {
     const Hash = CID.asCID(link)
     if (!Hash) {
       throw new TypeError('Invalid DAG-PB form')
     }
     return { Hash }
-  }
-
-  if (typeof link !== 'object' || Array.isArray(link)) {
-    throw new TypeError('Invalid DAG-PB form')
   }
 
   const pbl = {}
@@ -122,7 +122,7 @@ export function prepare (node) {
     node = { Data: node }
   }
 
-  if (typeof node !== 'object' || Array.isArray(node)) {
+  if (node == null || typeof node !== 'object' || Array.isArray(node)) {
     throw new TypeError('Invalid DAG-PB form')
   }
 
