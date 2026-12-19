@@ -1,6 +1,6 @@
 import { assert } from 'aegir/chai'
 import { CID } from 'multiformats/cid'
-import { encode, validate } from '../src/index.js'
+import { encode, prepare, validate } from '../src/index.js'
 
 /**
  * @typedef {import('../src/index.js').PBNode} PBNode
@@ -109,5 +109,11 @@ describe('Forms (Data Model)', () => {
         { Hash: acid, Name: 'a' }
       ]
     })
+  })
+
+  it('prepare rejects null and null/undefined links with Invalid DAG-PB form', () => {
+    assert.throws(() => prepare(null), /Invalid DAG-PB form/)
+    assert.throws(() => prepare({ Links: [null] }), /Invalid DAG-PB form/)
+    assert.throws(() => prepare({ Links: [undefined] }), /Invalid DAG-PB form/)
   })
 })
