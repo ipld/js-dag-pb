@@ -112,8 +112,8 @@ describe('Forms (Data Model)', () => {
   })
 
   test('prepare rejects null and null/undefined links with Invalid DAG-PB form', () => {
-    assert.throws(() => dagPB.prepare(null), /Invalid DAG-PB form/)
-    assert.throws(() => dagPB.prepare({ Links: [null] }), /Invalid DAG-PB form/)
-    assert.throws(() => dagPB.prepare({ Links: [undefined] }), /Invalid DAG-PB form/)
+    assert.throws(() => prepare(null), /Invalid DAG-PB form/)
+    assert.throws(() => prepare({ Links: [null] }), /Invalid DAG-PB form/)
+    assert.throws(() => prepare({ Links: [undefined] }), /Invalid DAG-PB form/)
   })
 })
